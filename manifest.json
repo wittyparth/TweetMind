@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "TweetMind",
+  "version": "1.0.0",
+  "description": "AI-powered tweet generation, replies, and quote tweets — built for X.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "sidePanel",
+    "downloads",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://accounts.google.com/*",
+    "https://*.supabase.co/*",
+    "http://localhost:8000/*",
+    "https://localhost:8000/*"
+  ],
+  "action": {
+    "default_title": "TweetMind"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js", "*.css", "*.png", "*.svg", "chunks/*.js"],
+      "matches": ["https://x.com/*", "https://twitter.com/*"]
+    },
+    {
+      "resources": ["sidepanel.html", "onboarding.html"],
+      "matches": ["https://*.supabase.co/*"]
+    }
+  ]
+}
